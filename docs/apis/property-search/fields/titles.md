@@ -19,14 +19,13 @@ This document describes the available fields for property title searches.
 | Field | Type | Description | Example |
 |-------|------|-------------|---------|
 | `id` | UUID | Unique property identifier | `"4665bc0b-69d6-4e04-8117-48bb25dfba2c"` |
-| `number` | String | Land Registry title number | `"LA135828"` |
-| `number.keyword` | Keyword | Exact match version of title number | Use for exact lookups |
+| `number` | Text | Land Registry title number. Analysed text: use a `match` query for lookups | `"LA135828"` |
 
 ### Location
 
 | Field | Type | Description | Example |
 |-------|------|-------------|---------|
-| `countryIsoCode` | String | Country code (ENG, SCT) | `"ENG"` |
+| `countryIsoCode` | Text | Country code (ENG, SCT). Analysed text: use `match`, or `countryIsoCode.keyword` for `term` queries | `"ENG"` |
 | `countryIsoCode.keyword` | Keyword | Exact match for filtering | Use in `term` queries |
 
 ### Property Classification
@@ -34,10 +33,8 @@ This document describes the available fields for property title searches.
 | Field | Type | Description | Example |
 |-------|------|-------------|---------|
 | `tenure` | String | Property tenure type (Freehold, Leasehold, NotRegistered, OWNERSHIP, PROPRIETOR, Rent, SUPERIOR, TENANCY, TENANT, Unknown). Values in uppercase are Scottish-specific legal/legacy terms. | `"Freehold"` |
-| `propertyCategory` | String | Property category: Residential, Commercial, Land, Mixed, Unknown | `"Residential"` |
-| `propertyCategory.keyword` | Keyword | Exact match version | Use for filtering |
-| `propertyType` | Array[String] | Property types | `["Detached", "House"]` |
-| `propertyType.keyword` | Keyword | Exact match for each type | Use for filtering |
+| `propertyCategory` | Keyword | Property category: Residential, Commercial, Land, Mixed, Unknown. Exact match, case-sensitive: use directly in `term` queries | `"Residential"` |
+| `propertyType` | Array[Keyword] | Property types. Exact match, case-sensitive: use directly in `term` queries | `["Detached", "House"]` |
 
 ### Area Measurements
 
@@ -62,25 +59,20 @@ The `mainAddress` field is a nested object containing detailed address informati
 | Field | Type | Description | Example |
 |-------|------|-------------|---------|
 | `mainAddress.fullAddress` | Text | Full searchable address | `"30, Penarth Road, Bolton, BL3 5RJ"` |
-| `mainAddress.fullAddress.keyword` | Keyword | Exact match version | For exact address matching |
 | `mainAddress.buildingNumber` | String | Building number | `"30"` |
 | `mainAddress.buildingName` | String | Building name (if any) | `"LAND AT TYNYWERN, MAERDY"` |
 | `mainAddress.subBuildingNumber` | String | Sub-building number (e.g., flat number) | `"Flat 2"` |
-| `mainAddress.street` | String | Street name (uppercase) | `"PENARTH ROAD"` |
-| `mainAddress.street.keyword` | Keyword | Exact match version | For filtering |
+| `mainAddress.street` | Text | Street name (uppercase). Analysed text: use `match` | `"PENARTH ROAD"` |
 | `mainAddress.locality` | String | Locality/area | `"Heaton"` |
-| `mainAddress.town` | String | Town/city | `"BOLTON"` |
-| `mainAddress.town.keyword` | Keyword | Exact match version | For filtering |
+| `mainAddress.town` | Text | Town/city. Analysed text: use `match` | `"BOLTON"` |
 | `mainAddress.county` | String | County | `"Greater Manchester"` |
 
 ### Postcode Fields
 
 | Field | Type | Description | Example |
 |-------|------|-------------|---------|
-| `mainAddress.postcode.value` | String | Full postcode | `"BL3 5RJ"` |
-| `mainAddress.postcode.value.keyword` | Keyword | Exact match | For filtering |
-| `mainAddress.postcode.outcode` | String | Postcode outcode | `"BL3"` |
-| `mainAddress.postcode.outcode.keyword` | Keyword | Exact match | For area filtering |
+| `mainAddress.postcode.value` | Keyword | Full postcode. Exact match, case-sensitive, with the space (`"BL3 5RJ"`): use directly in `term` or `prefix` queries | `"BL3 5RJ"` |
+| `mainAddress.postcode.outcode` | Keyword | Postcode outcode. Exact match: use directly in `term` queries | `"BL3"` |
 
 ---
 
@@ -430,7 +422,7 @@ The same UPRN objects appear both at the top-level `uprns[]` array and nested wi
 
 ## Performance Tips
 
-1. **Use `.keyword` fields for filtering** — Much faster than analysed text fields
+1. **Filter on keyword fields with `term`** — Fields typed Keyword above (for example `propertyCategory`, `propertyType`, `mainAddress.postcode.value`) are exact-match already: query them directly, without a `.keyword` suffix. Use `match` for Text fields
 2. **Use filters for non-scoring criteria** — Filters are faster than `must`/`should` clauses when relevance scoring is not needed
 3. **Avoid deep pagination** — Use `search_after` for iterating beyond the first page of results
 4. **Use prefix/wildcard queries sparingly** — Can be slow on large datasets
