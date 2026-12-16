@@ -5,6 +5,9 @@ slug: /mcp/nimbus-mcp-server
 description: Connect Claude, ChatGPT, Microsoft 365 Copilot, and other MCP clients to Nimbus property intelligence.
 ---
 
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
 # Nimbus MCP Server
 
 The Nimbus MCP server lets supported AI assistants search Nimbus property intelligence through the [Model Context Protocol](https://modelcontextprotocol.io/). Use it when you want Claude, ChatGPT, Microsoft 365 Copilot, or another MCP-compatible client to answer property questions or perform an analysis using live Nimbus data.
@@ -44,7 +47,7 @@ Estimate footfall and road traffic for that title.
 |---------|-------|
 | MCP server URL | `https://mcp.nimbusmaps.co.uk/mcp` |
 | Transport | Streamable HTTP |
-| Authentication | OAuth 2.0 with Dynamic Client Registration (DCR) |
+| Authentication | OAuth 2.0. Claude and ChatGPT register automatically using Dynamic Client Registration (DCR). Microsoft 365 Copilot uses a client ID and secret issued by Nimbus. |
 
 Your Nimbus account, subscription, and product permissions determine which tools and data are available after authentication.
 
@@ -54,16 +57,21 @@ Make sure you have:
 
 - Access to a Nimbus account that is enabled for the MCP server.
 - Permission from your organization to connect external AI tools to your Nimbus data.
-- A client that supports remote MCP servers over Streamable HTTP such as Claude, ChatGPT or Microsoft 365 Copilot.
+- A client that supports remote MCP servers over Streamable HTTP, such as Claude, ChatGPT or Microsoft 365 Copilot.
 - Access to `https://mcp.nimbusmaps.co.uk/mcp` from the AI platform you are using.
 
-During setup, the AI client should open a Nimbus authorization page. Sign in, review the requested access, and approve the connection. You do not need to create a client ID or client secret for clients that support DCR.
+During setup, the AI client should open a Nimbus authorization page. Sign in, review the requested access, and approve the connection. Claude and ChatGPT don't need a client ID or client secret. For Microsoft 365 Copilot, your admin needs a client ID and secret from Nimbus (see the Microsoft 365 Copilot tab below).
 
-## Integrate With Claude
+## Connect Your AI Assistant
+
+Choose your AI assistant:
+
+<Tabs groupId="mcp-client" queryString="client">
+<TabItem value="claude" label="Claude" default>
 
 Claude supports remote MCP custom connectors in Claude, Claude Desktop, Cowork, and Claude mobile. For Team and Enterprise plans, an Owner adds the connector for the organization first; individual users then connect their own Nimbus account.
 
-### Team and Enterprise Plans
+#### Team and Enterprise Plans
 
 1. In Claude, an Owner opens **Organization settings > Connectors**.
 2. Select **Add**.
@@ -80,7 +88,7 @@ Claude supports remote MCP custom connectors in Claude, Claude Desktop, Cowork, 
 8. Complete the Nimbus OAuth authorization flow.
 9. In a chat, use the **+** menu, select **Connectors**, and enable the Nimbus connector for the conversation.
 
-### Individual Plans
+#### Individual Plans
 
 1. In Claude, open **Customize > Connectors**.
 2. Select **+**, then **Add custom connector**.
@@ -97,7 +105,8 @@ Claude supports remote MCP custom connectors in Claude, Claude Desktop, Cowork, 
 
 For Claude's latest custom connector guidance, see [Get started with custom connectors using remote MCP](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp).
 
-## Integrate With ChatGPT
+</TabItem>
+<TabItem value="chatgpt" label="ChatGPT">
 
 ChatGPT connects to remote MCP servers through custom apps. Availability and publishing controls depend on your ChatGPT plan and workspace settings. For workspace deployments, a ChatGPT Business, Enterprise, or Edu admin normally creates, tests, and publishes the custom MCP app before users enable it.
 
@@ -121,31 +130,99 @@ After the app is published, users can select it for a message from the ChatGPT t
 
 For ChatGPT-specific setup and admin controls, see the OpenAI Docs pages for [Developer mode and MCP apps in ChatGPT](https://help.openai.com/en/articles/12584461-developer-mode-apps-and-full-mcp-connectors-in-chatgpt-beta) and [Apps in ChatGPT](https://help.openai.com/en/articles/11487775-connectors-in).
 
-## Integrate With Microsoft 365 Copilot
+</TabItem>
+<TabItem value="m365" label="Microsoft 365 Copilot">
 
-Microsoft allows you to integrate with MCP servers by building a Copilot Studio agent.
+Microsoft 365 Copilot connects to Nimbus through a federated Copilot connector. Copilot asks the Nimbus MCP server for data when a user's question needs it. Nimbus data isn't copied into or indexed by Microsoft 365.
 
-1. Open the agent in Microsoft Copilot Studio.
-2. Go to the agent's **Tools** page.
-3. Select **Add a tool**.
-4. Select **New tool**.
-5. Select **Model Context Protocol**.
-6. Enter a clear server name and description, for example:
+Your Microsoft 365 admin sets up the connector once for your organization. Each user then signs in with their own Nimbus account.
 
-   | Field | Suggested value |
-   |-------|-----------------|
-   | Server name | `Nimbus MCP Server` |
-   | Server description | `Search Nimbus property titles, addresses, and comparable deal data.` |
-   | Server URL | `https://mcp.nimbusmaps.co.uk/mcp` |
+#### Microsoft 365 Requirements
 
-7. For authentication, select **OAuth 2.0**.
-8. Select **Dynamic discovery**.
-9. Select **Create**. Copilot Studio should discover the OAuth endpoints and register the client automatically.
-10. Create a new connection for the Nimbus MCP server.
-11. Select **Add to agent**.
-12. Test the agent with a Nimbus-specific prompt before publishing it to users.
+As well as the requirements above, you need:
 
-For Microsoft's Copilot Studio guidance, see [Connect your agent to an existing Model Context Protocol server](https://learn.microsoft.com/en-us/microsoft-copilot-studio/mcp-add-existing-server-to-agent).
+- **A Microsoft 365 Copilot licence for every user.** Each user who will use Nimbus in Copilot needs the Microsoft 365 Copilot add-on licence. Copilot Chat pay-as-you-go and Copilot Studio licences don't include connectors.
+- **An admin with the right role.** Setting up the connector needs a Global Administrator or AI Administrator in the [Microsoft 365 admin center](https://admin.microsoft.com/).
+- **Access to the [Teams Developer Portal](https://dev.teams.microsoft.com/)** for the same admin.
+- **A client ID and client secret from Nimbus.** Contact Nimbus to request credentials for Microsoft 365 Copilot. Nimbus issues them for your organization only. Treat the client secret like a password.
+
+#### Step 1: Register Nimbus Sign-In in the Teams Developer Portal
+
+1. Open the [Teams Developer Portal](https://dev.teams.microsoft.com/) and go to **Tools > OAuth client registration**.
+2. Select **New OAuth client registration** (or **Register client**).
+3. Enter these values:
+
+   | Field | Value |
+   |-------|-------|
+   | Registration name | `Nimbus` |
+   | Base URL | `https://mcp.nimbusmaps.co.uk/mcp` |
+   | Restrict usage by org | **My organization only** |
+   | Restrict usage by app | **Any Teams app** |
+   | Client ID | The client ID from Nimbus |
+   | Client secret | The client secret from Nimbus |
+   | Authorization endpoint | `https://mcp.nimbusmaps.co.uk/authorize` |
+   | Token endpoint | `https://mcp.nimbusmaps.co.uk/token` |
+   | Refresh endpoint | `https://mcp.nimbusmaps.co.uk/token` |
+   | Scope | `search.titles search.address search.comps` |
+   | Enable Proof Key for Code Exchange (PKCE) | On |
+
+4. Select **Save**.
+5. Copy the **OAuth client registration ID**. You need it in the next step.
+
+You don't need to set a redirect URI. Nimbus has already allowed Microsoft's redirect URI, `https://teams.microsoft.com/api/platform/v1.0/oAuthRedirect`, for your client ID.
+
+#### Step 2: Create the Connector in the Microsoft 365 Admin Center
+
+1. In the [Microsoft 365 admin center](https://admin.microsoft.com/), go to **Copilot > Connectors**.
+2. Open the **Gallery** tab. Under **Created by your org**, find the **Create a new connector** tile and select **Add**.
+3. On the **Custom connector** page, under **Connect to MCP server**, select **Add**.
+4. Enter these values:
+
+   | Field | Value |
+   |-------|-------|
+   | Display name | `Nimbus` |
+   | Description | `Search Nimbus UK property data: titles, ownership, planning, EPCs, comparable deals and listings.` |
+   | Base URL | `https://mcp.nimbusmaps.co.uk/mcp` |
+   | Authentication | **OAuth 2.0** |
+   | OAuth registration ID | The OAuth client registration ID from step 1 |
+
+5. Select **Save**.
+
+{/* TODO: confirm whether the admin center asks for developer details (company name, website, privacy policy and terms of use URLs) and, if so, list the Nimbus values here. */}
+
+#### Step 3: Make the Connector Available to Users
+
+1. In the Microsoft 365 admin center, go to **Agents > Settings > Agent and plugin access** and make sure **Allow agents and plugins built by your organization** is on.
+2. Open the Nimbus connector and set **User access** to everyone who should use Nimbus in Copilot. To try it with a few people first, use **Staged rollout** to deploy it to selected users or groups, then select **Deploy to all users** when you're ready.
+
+Changes can take up to 10 minutes to reach users.
+
+#### Step 4: Each User Signs In
+
+1. Open Microsoft 365 Copilot Chat.
+2. Go to **Settings > Sources**.
+3. Find **Nimbus** and sign in. Use the same email address you use for [platform.nimbusmaps.co.uk](https://platform.nimbusmaps.co.uk).
+4. Ask Copilot a property question, for example one of the prompts at the top of this page.
+
+If Nimbus doesn't appear under **Sources**, refresh Copilot or start a new conversation.
+
+#### Troubleshooting
+
+| Problem | What to check |
+|---------|---------------|
+| A user can't see Nimbus under **Sources** | Check each of these: the user has a Microsoft 365 Copilot licence; organization-built agents and plugins are allowed in **Agent and plugin access**; the connector isn't disabled or blocked in **Agents > Tools**; the user is included in **User access** and in any staged rollout; at least 10 minutes have passed since the last change. Then ask the user to refresh Copilot. |
+| Only the admin can see the connector | The connector is probably still in a staged rollout. Add the users or groups, or select **Deploy to all users**. |
+| Sign-in shows `Unknown client_id` or `redirect_uri is not registered` | The client ID in the Teams Developer Portal doesn't match the one Nimbus issued, or it wasn't issued for Microsoft 365 Copilot. Check for extra spaces, or contact Nimbus. |
+| Sign-in completes, then the connection fails with `invalid_client` | The client secret is wrong or has been replaced. Update the secret in the Teams Developer Portal registration. If you've lost it, ask Nimbus for a new one. |
+| Sign-in fails with `code_verifier required` | PKCE is turned off. Turn on **Enable Proof Key for Code Exchange (PKCE)** in the Teams Developer Portal registration. |
+| Sign-in fails with `Unsupported scope` | The **Scope** field must be exactly `search.titles search.address search.comps`. |
+| The user signs in, but Nimbus refuses access | That user's Nimbus account isn't enabled for MCP. Contact Nimbus to enable it. |
+| Every Nimbus request fails, or returns a 404 error | **Restrict usage by app** must be **Any Teams app**. The **Base URL** must be exactly `https://mcp.nimbusmaps.co.uk/mcp` in both the Teams Developer Portal and the admin center. |
+
+For Microsoft's own guidance, see [Set up custom federated Copilot connectors](https://learn.microsoft.com/en-us/microsoft-365/copilot/connectors/set-up-custom-federated-connectors).
+
+</TabItem>
+</Tabs>
 
 ## Security And Permissions
 
