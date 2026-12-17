@@ -82,7 +82,7 @@ Claude supports remote MCP custom connectors in Claude, Claude Desktop, Cowork, 
    https://mcp.nimbusmaps.co.uk/mcp
    ```
 
-5. Leave advanced OAuth client ID and client secret fields blank unless Nimbus has told you to use a specific static client registration.
+5. Leave the advanced OAuth client ID and client secret fields blank.
 6. Select **Add**.
 7. Each user opens **Customize > Connectors**, finds the Nimbus custom connector, and selects **Connect**.
 8. Complete the Nimbus OAuth authorization flow.
@@ -98,7 +98,7 @@ Claude supports remote MCP custom connectors in Claude, Claude Desktop, Cowork, 
    https://mcp.nimbusmaps.co.uk/mcp
    ```
 
-4. Leave advanced OAuth client ID and client secret fields blank unless Nimbus has supplied them.
+4. Leave the advanced OAuth client ID and client secret fields blank.
 5. Select **Add**.
 6. Select **Connect** and complete the Nimbus OAuth authorization flow.
 7. Enable the connector from the **+** menu in any conversation where you want Claude to use Nimbus data.
@@ -183,8 +183,6 @@ Changes can take some time to reach users.
 2. Select **+ > Change data sources** and make sure **Nimbus** is switched on.
 3. Sign in to Nimbus when Copilot asks. Use the same email address you use for [platform.nimbusmaps.co.uk](https://platform.nimbusmaps.co.uk).
 4. Ask Copilot a property question, for example one of the prompts at the top of this page.
-
-{/* TODO: confirm where Copilot first asks the user to sign in to the connector. */}
 
 If Nimbus doesn't appear in **Change data sources**, refresh Copilot or start a new conversation.
 
