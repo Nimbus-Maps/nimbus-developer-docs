@@ -130,12 +130,12 @@ curl -X POST "https://api.nimbusmaps.co.uk/search/v1/titles" \
 
 **Exact Title Number:**
 ```json
-{"query": {"term": {"number.keyword": "LA135828"}}}
+{"query": {"match": {"number": "LA135828"}}}
 ```
 
 **Postcode Prefix:**
 ```json
-{"query": {"prefix": {"mainAddress.postcode.value.keyword": "BL3"}}}
+{"query": {"prefix": {"mainAddress.postcode.value": "BL3"}}}
 ```
 
 **Free-text Address:**
@@ -152,7 +152,7 @@ curl -X POST "https://api.nimbusmaps.co.uk/search/v1/titles" \
 
 **Property Type:**
 ```json
-{"query": {"term": {"propertyType.keyword": "Detached"}}}
+{"query": {"term": {"propertyType": "Detached"}}}
 ```
 
 **Area Range:**
