@@ -179,12 +179,14 @@ Changes can take some time to reach users.
 
 #### Step 3: Each User Signs In
 
-1. Open Microsoft 365 Copilot Chat.
-2. Go to **Settings > Sources**.
-3. Find **Nimbus** and sign in. Use the same email address you use for [platform.nimbusmaps.co.uk](https://platform.nimbusmaps.co.uk).
+1. Open [Microsoft 365 Copilot](https://copilot.cloud.microsoft/) and start a new conversation in **Chat** mode. Under the message box, make sure **Chat** is selected, not **Cowork**: Cowork can't use connectors such as Nimbus.
+2. Select **+ > Change data sources** and make sure **Nimbus** is switched on.
+3. Sign in to Nimbus when Copilot asks. Use the same email address you use for [platform.nimbusmaps.co.uk](https://platform.nimbusmaps.co.uk).
 4. Ask Copilot a property question, for example one of the prompts at the top of this page.
 
-If Nimbus doesn't appear under **Sources**, refresh Copilot or start a new conversation.
+{/* TODO: confirm where Copilot first asks the user to sign in to the connector. */}
+
+If Nimbus doesn't appear in **Change data sources**, refresh Copilot or start a new conversation.
 
 #### Troubleshooting
 
@@ -193,8 +195,9 @@ If Nimbus doesn't appear under **Sources**, refresh Copilot or start a new conve
 | **Developer name** isn't accepted | The field doesn't accept spaces. Enter `Nimbus`. |
 | **Authorize** shows an error, or the Nimbus sign-in page doesn't open | Check that **MCP endpoint URL** is exactly `https://mcp.nimbusmaps.co.uk/mcp` and that **Authentication type** is **DCR (OAuth 2.0)**. If it still fails, contact Nimbus with the time of the attempt and any request ID shown. |
 | The admin signs in, but Nimbus refuses access | The admin's Nimbus account isn't enabled for MCP. Contact Nimbus to enable it. |
-| A user can't see Nimbus under **Sources** | Check each of these: the user has a Microsoft 365 Copilot licence; organization-built agents and plugins are allowed in **Agent and plugin access**; the connector hasn't been blocked from its panel under **Your Connections**; the user is included in the connector's **Staged rollout** (**All users**, or a user or group listed under **Specific users/groups**); at least 30 minutes have passed since the connector was created. Then ask the user to refresh Copilot. |
+| A user can't see Nimbus in **Change data sources** | Check each of these: the user has a Microsoft 365 Copilot licence; organization-built agents and plugins are allowed in **Agent and plugin access**; the connector hasn't been blocked from its panel under **Your Connections**; the user is included in the connector's **Staged rollout** (**All users**, or a user or group listed under **Specific users/groups**); at least 30 minutes have passed since the connector was created. Then ask the user to refresh Copilot. |
 | Only some users can see the connector | The connector's **Staged rollout** is set to **Specific users/groups**. Add the missing users or groups, or change it to **All users**. |
+| Copilot says it doesn't have Nimbus, or won't use its tools | Check that the conversation is in **Chat** mode, not **Cowork**, and that **Nimbus** is switched on under **+ > Change data sources**. Start a new Chat conversation if needed. |
 | A user signs in, but Nimbus refuses access | That user's Nimbus account isn't enabled for MCP. Contact Nimbus to enable it. |
 
 For Microsoft's own guidance, see [Set up custom federated Copilot connectors](https://learn.microsoft.com/en-us/microsoft-365/copilot/connectors/set-up-custom-federated-connectors).
