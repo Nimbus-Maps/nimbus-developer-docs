@@ -171,8 +171,9 @@ The connector can take up to 30 minutes to be ready to use in Copilot.
 
 #### Step 2: Make the Connector Available to Users
 
-1. In the Microsoft 365 admin center, go to **Agents > Settings > Agent and plugin access** and make sure **Allow agents and plugins built by your organization** is on.
-2. Open the Nimbus connector under **Copilot > Connectors > Your Connections**, and set **User access** to everyone who should use Nimbus in Copilot. To try it with a few people first, use **Staged rollout** to deploy it to selected users or groups, then select **Deploy to all users** when you're ready.
+1. In the Microsoft 365 admin center, go to **Agents > Settings > Agent and plugin access** and make sure **Allow apps, agents, and plugins built by your organization** is ticked.
+2. Go to **Copilot > Connectors > Your Connections** and select **Nimbus**.
+3. Next to **Staged rollout**, select **Change**. A new connector is available to **All users** by default. To try it with a few people first, choose **Specific users/groups** and add them, then switch to **All users** when you're ready. Select **Save**.
 
 Changes can take some time to reach users.
 
@@ -192,8 +193,8 @@ If Nimbus doesn't appear under **Sources**, refresh Copilot or start a new conve
 | **Developer name** isn't accepted | The field doesn't accept spaces. Enter `Nimbus`. |
 | **Authorize** shows an error, or the Nimbus sign-in page doesn't open | Check that **MCP endpoint URL** is exactly `https://mcp.nimbusmaps.co.uk/mcp` and that **Authentication type** is **DCR (OAuth 2.0)**. If it still fails, contact Nimbus with the time of the attempt and any request ID shown. |
 | The admin signs in, but Nimbus refuses access | The admin's Nimbus account isn't enabled for MCP. Contact Nimbus to enable it. |
-| A user can't see Nimbus under **Sources** | Check each of these: the user has a Microsoft 365 Copilot licence; organization-built agents and plugins are allowed in **Agent and plugin access**; the connector isn't disabled or blocked in **Agents > Tools**; the user is included in **User access** and in any staged rollout; at least 30 minutes have passed since the connector was created. Then ask the user to refresh Copilot. |
-| Only the admin can see the connector | The connector is probably still in a staged rollout. Add the users or groups, or select **Deploy to all users**. |
+| A user can't see Nimbus under **Sources** | Check each of these: the user has a Microsoft 365 Copilot licence; organization-built agents and plugins are allowed in **Agent and plugin access**; the connector hasn't been blocked from its panel under **Your Connections**; the user is included in the connector's **Staged rollout** (**All users**, or a user or group listed under **Specific users/groups**); at least 30 minutes have passed since the connector was created. Then ask the user to refresh Copilot. |
+| Only some users can see the connector | The connector's **Staged rollout** is set to **Specific users/groups**. Add the missing users or groups, or change it to **All users**. |
 | A user signs in, but Nimbus refuses access | That user's Nimbus account isn't enabled for MCP. Contact Nimbus to enable it. |
 
 For Microsoft's own guidance, see [Set up custom federated Copilot connectors](https://learn.microsoft.com/en-us/microsoft-365/copilot/connectors/set-up-custom-federated-connectors).
